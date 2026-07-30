@@ -1,0 +1,353 @@
+@custom-media --mediaDesktop (max-width: 2080px);
+@custom-media --mediaLaptop (max-width: 1680px);
+@custom-media --mediaTablet (max-width: 1040px);
+@custom-media --mediaMobile (max-width: 696px);
+@custom-media --mediaMobileLS (max-height: 696px);
+@custom-media --mediaMobileS (max-width: 400px);
+@custom-media --mediaUseMotion (prefers-reduced-motion: no-preference);
+@custom-media --mediaReduceMotion (prefers-reduced-motion: reduce);
+@custom-media --mediaTouch (pointer: coarse);
+@custom-media --mediaNoTouch (pointer: fine);
+
+@layer base {
+  :global(:root) {
+    --mobileNavOffset: calc(var(--spaceOuter) * 2 + var(--space2XL));
+  }
+
+  :global(html, body) {
+    font-family: var(--fontStack);
+    font-weight: var(--fontWeightRegular);
+    background-color: var(--background);
+    transition: var(--durationM) ease;
+    transition-property: background, opacity;
+    color: var(--textBody);
+    width: 100vw;
+    overflow-x: hidden;
+    opacity: 1;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  :global(:where(code, pre)) {
+    font-family: var(--monoFontStack);
+  }
+
+  :global(::selection) {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  :global(:focus) {
+    outline: 4px solid var(--text);
+    outline-offset: 4px;
+  }
+
+  :global(:focus:not(:focus-visible)) {
+    outline: none;
+  }
+
+  /* RTL Support */
+  :global([dir="rtl"]) {
+    text-align: right;
+  }
+
+  /* RTL Mobile Support - Preserve Structure */
+  :global([dir="rtl"]) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  :global([dir="rtl"] h1),
+  :global([dir="rtl"] h2),
+  :global([dir="rtl"] h3),
+  :global([dir="rtl"] h4),
+  :global([dir="rtl"] h5),
+  :global([dir="rtl"] h6),
+  :global([dir="rtl"] p),
+  :global([dir="rtl"] div),
+  :global([dir="rtl"] span) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  :global([dir="rtl"] .navList) {
+    transform: rotate(180deg);
+    flex-direction: row;
+  }
+
+  :global([dir="rtl"] .navLink::after) {
+    inset-inline-start: var(--spaceS);
+    inset-inline-end: var(--spaceS);
+  }
+
+  :global([dir="rtl"] .mobileNavLink::after) {
+    right: var(--space3XL);
+    left: var(--space3XL);
+  }
+
+  :global([dir="rtl"] .mobileNavLink:hover::after),
+  :global([dir="rtl"] .mobileNavLink:active::after),
+  :global([dir="rtl"] .mobileNavLink:focus::after) {
+    transform: scaleX(1) translateY(-1px);
+    transform-origin: right;
+  }
+
+  /* RTL Layout Support */
+  :global([dir="rtl"] .navbar) {
+    left: auto;
+    right: var(--spaceOuter);
+  }
+
+  :global([dir="rtl"] .navIcons) {
+    @media (--mediaMobile), (--mediaMobileLS) {
+      left: auto;
+      right: var(--spaceXL);
+    }
+  }
+
+  :global([dir="rtl"] .mobileNavLink::after) {
+    right: var(--space3XL);
+    left: var(--space3XL);
+  }
+
+  :global([dir="rtl"] .mobileNavLink:hover::after),
+  :global([dir="rtl"] .mobileNavLink:active::after),
+  :global([dir="rtl"] .mobileNavLink:focus::after) {
+    transform: scaleX(1) translateY(-1px);
+    transform-origin: right;
+  }
+
+  /* RTL Text and Content */
+  :global([dir="rtl"] h1),
+  :global([dir="rtl"] h2),
+  :global([dir="rtl"] h3),
+  :global([dir="rtl"] h4),
+  :global([dir="rtl"] h5),
+  :global([dir="rtl"] h6),
+  :global([dir="rtl"] p),
+  :global([dir="rtl"] div),
+  :global([dir="rtl"] span) {
+    text-align: right;
+  }
+
+  /* RTL Flexbox Support */
+  :global([dir="rtl"] .flex-row) {
+    flex-direction: row-reverse;
+  }
+
+  :global([dir="rtl"] .flex-col) {
+    align-items: flex-end;
+  }
+
+  /* RTL Margin and Padding */
+  :global([dir="rtl"] .ml-auto) {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  :global([dir="rtl"] .mr-auto) {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  :global([dir="rtl"] .pl-4) {
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+
+  :global([dir="rtl"] .pr-4) {
+    padding-right: 0;
+    padding-left: 1rem;
+  }
+
+  /* Comprehensive RTL Support */
+  :global([dir="rtl"] *) {
+    text-align: inherit;
+  }
+
+  :global([dir="rtl"] h1),
+  :global([dir="rtl"] h2),
+  :global([dir="rtl"] h3),
+  :global([dir="rtl"] h4),
+  :global([dir="rtl"] h5),
+  :global([dir="rtl"] h6),
+  :global([dir="rtl"] p),
+  :global([dir="rtl"] div),
+  :global([dir="rtl"] span),
+  :global([dir="rtl"] a),
+  :global([dir="rtl"] button),
+  :global([dir="rtl"] input),
+  :global([dir="rtl"] textarea),
+  :global([dir="rtl"] label) {
+    text-align: right;
+  }
+
+  /* RTL Layout Support */
+  :global([dir="rtl"] .container),
+  :global([dir="rtl"] .section),
+  :global([dir="rtl"] .content),
+  :global([dir="rtl"] .wrapper) {
+    text-align: right;
+  }
+
+  /* RTL Flexbox Support */
+  :global([dir="rtl"] .flex),
+  :global([dir="rtl"] .flex-row) {
+    flex-direction: row-reverse;
+  }
+
+  /* RTL Grid Support */
+  :global([dir="rtl"] .grid) {
+    direction: rtl;
+  }
+
+  /* RTL Button Support */
+  :global([dir="rtl"] button),
+  :global([dir="rtl"] .button) {
+    text-align: center;
+  }
+
+  /* RTL Form Support */
+  :global([dir="rtl"] input),
+  :global([dir="rtl"] textarea) {
+    text-align: right;
+  }
+
+  /* RTL List Support */
+  :global([dir="rtl"] ul),
+  :global([dir="rtl"] ol) {
+    text-align: right;
+    padding-right: 0;
+    padding-left: 1.5em;
+  }
+
+  /* RTL Table Support */
+  :global([dir="rtl"] table) {
+    direction: rtl;
+  }
+
+  :global([dir="rtl"] th),
+  :global([dir="rtl"] td) {
+    text-align: right;
+  }
+
+  @keyframes :global(fade-in) {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes :global(reveal) {
+    0% {
+      transform: scale3d(0, 1, 1);
+      transform-origin: left;
+    }
+
+    50% {
+      transform: scale3d(1, 1, 1);
+      transform-origin: left;
+    }
+
+    51% {
+      transform: scale3d(1, 1, 1);
+      transform-origin: right;
+    }
+
+    100% {
+      transform: scale3d(0, 1, 1);
+      transform-origin: right;
+    }
+  }
+
+  /* Comprehensive RTL Mobile Support */
+  :global([dir="rtl"]) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  :global([dir="rtl"] h1),
+  :global([dir="rtl"] h2),
+  :global([dir="rtl"] h3),
+  :global([dir="rtl"] h4),
+  :global([dir="rtl"] h5),
+  :global([dir="rtl"] h6),
+  :global([dir="rtl"] p),
+  :global([dir="rtl"] div),
+  :global([dir="rtl"] span),
+  :global([dir="rtl"] a),
+  :global([dir="rtl"] button),
+  :global([dir="rtl"] input),
+  :global([dir="rtl"] textarea),
+  :global([dir="rtl"] label) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  :global([dir="rtl"] .container),
+  :global([dir="rtl"] .section),
+  :global([dir="rtl"] .content),
+  :global([dir="rtl"] .wrapper) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  /* Force RTL Mobile Layout */
+  :global([dir="rtl"] body) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  :global([dir="rtl"] main) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  :global([dir="rtl"] article) {
+    @media (--mediaMobile) {
+      text-align: right;
+    }
+  }
+
+  /* RTL Mobile Navigation Support */
+  :global([dir="rtl"] .mobileNav) {
+    @media (--mediaMobile) {
+      text-align: center;
+      align-items: center;
+      padding-right: var(--spaceOuter);
+      padding-left: var(--spaceOuter);
+    }
+  }
+
+  :global([dir="rtl"] .mobileNavLink) {
+    @media (--mediaMobile) {
+      text-align: center;
+      width: auto;
+      max-width: 300px;
+      align-self: center;
+    }
+  }
+
+  :global([dir="rtl"] .mobileControls) {
+    @media (--mediaMobile) {
+      text-align: right;
+      align-items: flex-end;
+      flex-direction: row;
+      justify-content: flex-end;
+      padding-right: var(--spaceOuter);
+      padding-left: 0;
+    }
+  }
+}

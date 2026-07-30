@@ -1,0 +1,21 @@
+{
+  "short_name": "Salayan",
+  "name": "Salayan - Creative Agency",
+  "description": "Full-service creative agency specializing in web design, graphic design, branding, and digital marketing",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#111111",
+  "background_color": "#111111"
+}

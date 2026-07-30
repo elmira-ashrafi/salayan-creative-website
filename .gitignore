@@ -1,0 +1,17 @@
+node_modules
+
+/.cache
+/build
+.env
+.env.*
+!.env.example
+
+.wrangler
+.dev.vars
+
+public/draco
+storybook-static
+
+# Source data files
+output*.csv
+*.csv

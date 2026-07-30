@@ -1,0 +1,46 @@
+SALAYAN
+
+The humans.txt file explains the team, technology,
+and graphic assets behind this site humanstxt.org.
+
+_______________________________________________________________________________
+
+TEAM | チーム
+
+Salayan Creative Agency
+Full-service design & digital marketing
+
+Services:
+Web Design & Development
+Graphic Design & Branding
+Digital Marketing
+Market Entry Solutions
+
+_______________________________________________________________________________
+
+TECHNOLOGY | テクノロジー
+
+React
+Remix
+Three.js
+Modern Web Technologies
+
+_______________________________________________________________________________
+
+FONTS | フォント
+
+Gotham
+IPA Gothic Regular
+Hiragino Kaku Gothic W8
+
+_______________________________________________________________________________
+
+CONTACT | コンタクト
+
+Email: info@salayan.com
+Phone: +4915738878948
+WhatsApp: +4915738878948
+Instagram: @salayan_technology
+Telegram: @salayantech
+Facebook: Salayan Technology
+Website: https://salayan.com

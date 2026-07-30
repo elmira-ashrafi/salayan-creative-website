@@ -1,0 +1,53 @@
+@layer components {
+  .monogramContainer {
+    position: relative;
+    display: inline-block;
+  }
+
+  .monogram {
+    display: block;
+    transition: filter var(--durationL) ease;
+    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+  }
+
+  /* Dark theme logo color */
+  [data-theme="dark"] .monogram {
+    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+  }
+
+  /* Light theme logo color */
+  [data-theme="light"] .monogram {
+    filter: brightness(0) saturate(100%) invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%);
+  }
+
+  .highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transform: scale3d(1, 0, 1);
+    transform-origin: top;
+    transition: opacity 0.1s ease var(--durationM);
+    mix-blend-mode: screen;
+
+    @media (--mediaUseMotion) {
+      transition: transform var(--durationM) var(--bezierFastoutSlowin),
+        opacity 0.1s ease var(--durationM);
+    }
+
+    :is(a:hover, .monogramContainer:hover) & {
+      opacity: 0.8;
+      transform: scale3d(1, 1, 1);
+      transform-origin: bottom;
+      transition: opacity 0.1s ease;
+
+      @media (--mediaUseMotion) {
+        transition: transform var(--durationM) var(--bezierFastoutSlowin),
+          opacity 0.1s ease;
+      }
+    }
+  }
+}

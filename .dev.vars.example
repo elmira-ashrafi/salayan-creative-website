@@ -1,0 +1,16 @@
+# AWS SES Configuration for Contact Form
+# Copy this file to .dev.vars and fill in your actual values
+
+# Session secret for cookies (generate a random string)
+SESSION_SECRET=your-session-secret-here
+
+# AWS Credentials for SES (Simple Email Service)
+AWS_ACCESS_KEY_ID=your-aws-access-key-id
+AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
+
+# Email Configuration
+EMAIL=info@salayan.com
+FROM_EMAIL=noreply@salayan.com
+
+# Note: These same variables need to be added to your Cloudflare Pages 
+# environment variables for production deployment

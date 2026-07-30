@@ -1,0 +1,333 @@
+.portfolio {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.hero {
+  padding-top: 120px;
+  padding-bottom: 60px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  margin-bottom: 30px;
+  opacity: 0;
+  transition: opacity 1s var(--ease-out-cubic);
+}
+
+.title[data-status='entering'],
+.title[data-status='entered'] {
+  opacity: 1;
+}
+
+.description {
+  opacity: 0;
+  transition: opacity 1s var(--ease-out-cubic) 0.3s;
+}
+
+.description[data-status='entering'],
+.description[data-status='entered'] {
+  opacity: 1;
+}
+
+.divider {
+  margin-top: 40px;
+  opacity: 0;
+  transition: opacity 1s var(--ease-out-cubic) 0.5s;
+}
+
+.divider[data-status='entering'],
+.divider[data-status='entered'] {
+  opacity: 1;
+}
+
+.categories {
+  padding: 60px 0;
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.categoryCard {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.3s var(--ease-out-cubic);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.categoryCard[data-status='entering'],
+.categoryCard[data-status='entered'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.categoryCard:hover {
+  transform: translateY(-5px);
+}
+
+.categoryImageWrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 75%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-background-light);
+}
+
+.categoryImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out-cubic);
+}
+
+.categoryCard:hover .categoryImage {
+  transform: scale(1.05);
+}
+
+.categoryOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out-cubic);
+}
+
+.categoryCard:hover .categoryOverlay {
+  opacity: 1;
+}
+
+.categoryCount {
+  color: white;
+}
+
+.categoryName {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.gallery {
+  padding: 60px 0;
+}
+
+.galleryHeader {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.5s var(--ease-out-cubic);
+}
+
+.galleryHeader[data-status='entering'],
+.galleryHeader[data-status='entered'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backButton {
+  flex-shrink: 0;
+}
+
+.galleryTitle {
+  margin: 0;
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Masonry-like layout for vertical images */
+.imageGrid[data-category="web-design-development"] {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.imageCard {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: transform 0.3s var(--ease-out-cubic);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.imageCard[data-status='entering'],
+.imageCard[data-status='entered'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.imageCard:hover {
+  transform: scale(1.02);
+}
+
+.imageCard:hover .galleryImage {
+  transform: scale(1.05);
+}
+
+.galleryImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.3s var(--ease-out-cubic);
+  object-fit: cover;
+  max-height: 500px;
+}
+
+.imageTitle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 15px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out-cubic);
+}
+
+.imageCard:hover .imageTitle {
+  opacity: 1;
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40px;
+  cursor: pointer;
+  animation: fadeIn 0.3s var(--ease-out-cubic);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s var(--ease-out-cubic);
+  z-index: 1001;
+}
+
+.lightboxClose:hover {
+  transform: scale(1.2);
+}
+
+.lightboxImage {
+  max-width: 95%;
+  max-height: 95%;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: default;
+  transition: transform 0.3s var(--ease-out-cubic);
+}
+
+.lightboxTitle {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px 30px;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 80px;
+  }
+
+  .categoryGrid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .imageGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .galleryHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .lightbox {
+    padding: 20px;
+  }
+
+  .lightboxImage {
+    max-width: 100%;
+    max-height: 80%;
+  }
+}
+
