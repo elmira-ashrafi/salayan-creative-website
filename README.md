@@ -1,10 +1,122 @@
 # Salayan Creative Website
 
-[![Live preview](public/site-preview.png)](https://salayan.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-spa--salayan.ashrafisolutions.com-orange?style=for-the-badge)](https://spa-salayan.ashrafisolutions.com)
+
+**Live Site:** [https://spa-salayan.ashrafisolutions.com](https://spa-salayan.ashrafisolutions.com)
 
 A production-ready marketing website for **Salayan**, a full-service creative agency offering web design, branding, graphic design, and digital marketing. Built as a high-performance single-page application with immersive 3D visuals, multilingual support, and a portfolio gallery showcasing 150+ design works across 14 categories.
 
 Originally derived from a modern portfolio template, this project was fully transformed into a business-facing agency site with custom branding, internationalization, and deployment flexibility for both static hosting and Node.js environments.
+
+> Portfolio project by [Elmira Ashrafi](https://github.com/elmira-ashrafi)
+
+---
+
+## Screenshots
+
+### Hero — Desktop
+
+![Salayan creative agency homepage with 3D displacement sphere and service rotator](docs/screenshots/hero-desktop.png)
+
+### Mobile Navigation
+
+![Salayan mobile navigation overlay with language switcher and social links](docs/screenshots/mobile-navigation.png)
+
+---
+
+## Production Infrastructure
+
+The live deployment at [spa-salayan.ashrafisolutions.com](https://spa-salayan.ashrafisolutions.com) uses a **three-layer reverse-proxy stack** to deliver the pre-built Remix SPA from a Docker container on the origin server. Unlike PHP/Laravel apps on the same host, this container serves static assets only — no Apache or PHP runtime is involved.
+
+| Layer | Component | Role |
+|-------|-----------|------|
+| **1 — Edge** | Cloudflare (proxied DNS) | CDN, DDoS protection, client-facing SSL; hides origin IP |
+| **2 — Origin** | Nginx on host (not in Docker) | Routes each domain to the correct container via a mapped host port |
+| **3 — Runtime** | Docker container | Salayan SPA runs Nginx on port 80 serving the static Remix build; other containers may use Apache + PHP or Node.js |
+
+**Deployment details for this project:**
+
+| Setting | Value |
+|---------|-------|
+| Live site | [https://spa-salayan.ashrafisolutions.com](https://spa-salayan.ashrafisolutions.com) |
+| Container host port | `8083` → container `:80` |
+| Runtime in container | Nginx :80 serving static Remix SPA (`build/client`) |
+| Framework / stack | Remix 2 SPA + React 18 + Vite 5 |
+| Webhooks / external callbacks | None (contact form uses client-side EmailJS) |
+
+### Architecture Overview
+
+```mermaid
+flowchart TB
+    subgraph Internet
+        Client[Browser / Mobile Client]
+        EmailJS[EmailJS API]
+    end
+
+    subgraph Cloudflare["Cloudflare (Proxied DNS — Orange Cloud)"]
+        CFEdge[Cloudflare Edge Network<br/>CDN · DDoS Protection · SSL]
+        CFProxy[Reverse Proxy<br/>Hides origin IP]
+    end
+
+    subgraph Host["Production Server (Host OS)"]
+        Nginx[Nginx Web Server<br/>Host-level — NOT in Docker<br/>:80 / :443]
+        Certbot[Certbot<br/>Let's Encrypt on host]
+
+        subgraph Docker["Docker Engine"]
+            subgraph ContainerA["Container: spa-salayan<br/>host :8083 → container :80"]
+                NginxA[Nginx<br/>Serves static SPA build]
+                StaticA[Remix SPA assets<br/>index.html · JS · CSS · 3D models]
+            end
+
+            subgraph ContainerB["Container: afghanpro<br/>host :8081 → container :80"]
+                ApacheB[Apache 2.4<br/>Listens on :80]
+                PHPB[PHP 8.2 + Laravel 12]
+            end
+        end
+    end
+
+    Client -->|HTTPS| CFEdge
+    Client -.->|Contact form| EmailJS
+    CFEdge --> CFProxy
+    CFProxy -->|Proxied request to origin| Nginx
+    Nginx -->|spa-salayan.ashrafisolutions.com<br/>proxy_pass localhost:8083| NginxA
+    Nginx -->|afghanpro.ashrafisolutions.com<br/>proxy_pass localhost:8081| ApacheB
+    NginxA --> StaticA
+    ApacheB --> PHPB
+    Certbot -->|Issues & renews certs| Nginx
+```
+
+### Request Flow — From Browser to Static SPA
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant CF as Cloudflare
+    participant NX as Host Nginx
+    participant DK as Docker :8083
+    participant NG as Nginx :80
+    participant SPA as Static SPA Assets
+
+    C->>CF: HTTPS request
+    CF->>CF: CDN cache / WAF / TLS termination
+    CF->>NX: Forward to origin (CF-Connecting-IP, X-Forwarded-Proto)
+    NX->>NX: Match domain → proxy_pass localhost:8083
+    NX->>DK: HTTP via host port mapping
+    DK->>NG: Route to container port 80
+    NG->>SPA: Serve index.html or static asset
+    SPA-->>NG: File response
+    NG-->>NX: HTTP response
+    NX-->>CF: HTTPS response
+    CF-->>C: Deliver to client
+```
+
+**Cloudflare** — All domains use proxied DNS (orange cloud). Traffic passes through Cloudflare's edge network for caching, DDoS mitigation, and SSL before reaching the origin. Headers like `CF-Connecting-IP` and `X-Forwarded-Proto` preserve the real client IP and HTTPS context for the application.
+
+**Host Nginx** — Installed on the server OS, not inside Docker. A single Nginx instance handles all domains: each `server_name` block forwards requests to a different container port (e.g. `spa-salayan.ashrafisolutions.com` → `127.0.0.1:8083`). SSL certificates from **Let's Encrypt / Certbot** are managed at this layer in **Full (Strict)** mode alongside Cloudflare.
+
+**Docker + Nginx (static SPA)** — Salayan runs in an isolated container with port mapping `8083:80`. Inside, Nginx listens on port 80 and serves the pre-built Remix SPA from `build/client`, falling back to `index.html` for client-side routing. No Apache or PHP is used in this container. Other containers on the same server — such as the AfghanPro Laravel app on port 8081 — run entirely different stacks with Apache and PHP.
+
+---
 
 ## Main Features
 
